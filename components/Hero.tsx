@@ -12,8 +12,10 @@ export default function Hero() {
     <section id="top" className="section pb-8 pt-8 sm:pt-12">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:gap-10">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.14em]">{t.hero.name}</p>
-          <h1 className="display mt-3 max-w-3xl text-[2.15rem] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="display max-w-3xl text-[2.15rem] sm:text-5xl lg:text-[3.35rem]">
+            <span className="mb-3 block font-sans text-lg font-semibold tracking-normal sm:text-xl">
+              {t.hero.name}
+            </span>
             {t.hero.title}
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.hero.lead}</p>

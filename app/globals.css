@@ -11,7 +11,9 @@
   --mint: #c8f0b4;
   --muted: #4e493f;
   --cream-on-ink: #f3ecdf;
-  --background: var(--cream);
+  --page: #e5e6e5;
+  --placeholder: var(--muted);
+  --background: var(--page);
   --foreground: var(--ink);
 }
 
@@ -19,7 +21,8 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-cream-2: var(--cream-2);
-  --color-paper: var(--cream);
+  --color-paper: var(--page);
+  --color-page: var(--page);
   --color-card: var(--cream-2);
   --color-yellow: var(--yellow);
   --color-coral: var(--coral);
@@ -39,15 +42,25 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  background: var(--cream);
+  background: var(--page);
 }
 
 body {
   min-height: 100dvh;
-  background: var(--cream);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-manrope), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, .display {
+  text-wrap: balance;
+}
+
+::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
 }
 
 ::selection {

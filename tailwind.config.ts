@@ -12,9 +12,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#f4f1ea",
+        background: "#e5e6e5",
         foreground: "#1b1916",
-        paper: "#f4f1ea",
+        paper: "#e5e6e5",
         card: "#fbf9f4",
         ink: "#1b1916",
         accent: "#0f5c56",

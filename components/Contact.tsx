@@ -42,7 +42,6 @@ export default function Contact() {
     <section id="contacts" className="section scroll-mt-28">
       <div className="wrap grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)]">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-rust">{t.contact.eyebrow}</p>
           <h2 className="display mt-2 text-3xl sm:text-5xl">{t.contact.title}</h2>
           <p className="mt-4 text-base leading-relaxed text-muted">{t.contact.lead}</p>
           <Mascot pose="wave" className="mt-2 h-44 w-auto" title={t.hero.name} />

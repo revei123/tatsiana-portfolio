@@ -13,7 +13,6 @@ export default function Services() {
   return (
     <section id="services" className="section scroll-mt-28">
       <div className="wrap">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-rust">{t.services.eyebrow}</p>
         <div className="mt-2 flex items-end justify-between gap-4">
           <h2 className="display max-w-3xl text-3xl sm:text-5xl">{t.services.title}</h2>
           <Mascot pose="peek" className="h-20 w-auto shrink-0 sm:h-28" title={t.hero.name} />
@@ -59,7 +58,6 @@ export default function Services() {
         </div>
 
         <div id="prices" className="scroll-mt-28 mt-14 rounded-[1.6rem] border-[3px] border-ink bg-yellow p-5 shadow-[6px_6px_0_#16140f] sm:p-8">
-          <p className="text-sm font-bold uppercase tracking-[0.14em]">{t.prices.eyebrow}</p>
           <h2 className="display mt-2 text-3xl sm:text-4xl">{t.prices.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed">{t.prices.lead}</p>
           <table className="mt-6 w-full border-collapse text-left text-sm">

@@ -10,7 +10,6 @@ export default function Works() {
   return (
     <section id="works" className="section scroll-mt-28 bg-ink text-cream">
       <div className="wrap">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-yellow">{t.works.eyebrow}</p>
         <h2 className="display mt-2 max-w-3xl text-3xl text-cream sm:text-5xl">{t.works.title}</h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream-on-ink">{t.works.lead}</p>
 

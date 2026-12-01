@@ -9,7 +9,6 @@ export default function Faq() {
     <section id="faq" className="section scroll-mt-28">
       <div className="wrap">
         <div className="max-w-3xl">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-rust">{t.faq.eyebrow}</p>
         <h2 className="display mt-2 text-3xl sm:text-5xl">{t.faq.title}</h2>
         <div className="mt-6">
           {t.faq.items.map((item) => (
