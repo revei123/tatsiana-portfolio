@@ -48,7 +48,17 @@ export default function Contact() {
           <ul className="mt-4 space-y-2 text-sm font-bold">
             <li>
               <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className="underline decoration-coral decoration-2 underline-offset-4">
-                {t.contact.telegram}
+                {t.contact.telegram} · {LINKS.telegramHandle}
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="underline decoration-coral decoration-2 underline-offset-4">
+                {t.contact.instagram} · {LINKS.instagramHandle}
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="underline decoration-coral decoration-2 underline-offset-4">
+                {t.contact.github} · {LINKS.githubHandle}
               </a>
             </li>
             <li>

@@ -8,7 +8,7 @@ const washes = ["bg-cream-2", "bg-sky", "bg-mint", "bg-yellow", "bg-cream-2"];
 
 export default function Services() {
   const { locale, t } = useLanguage();
-  const services = visibleServices();
+  const services = visibleServices().filter((service) => service.inPriceList !== false);
 
   return (
     <section id="services" className="section scroll-mt-28">
@@ -97,6 +97,7 @@ export default function Services() {
               })}
             </tbody>
           </table>
+          <p className="mt-4 border-t-2 border-ink pt-4 text-sm leading-relaxed">{t.prices.fillNote}</p>
         </div>
       </div>
     </section>

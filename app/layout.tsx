@@ -76,7 +76,7 @@ const jsonLd = {
       url: SITE_URL,
       email: LINKS.emailRaw,
       image: `${SITE_URL}/portrait.webp`,
-      sameAs: [LINKS.telegram, LINKS.github],
+      sameAs: [LINKS.telegram, LINKS.instagram, LINKS.github],
       knowsLanguage: ["ru", "en"],
     },
     {
@@ -85,6 +85,7 @@ const jsonLd = {
       url: SITE_URL,
       email: LINKS.emailRaw,
       image: `${SITE_URL}/og.png`,
+      sameAs: [LINKS.telegram, LINKS.instagram, LINKS.github],
       description,
       areaServed: [
         { "@type": "Country", name: "Belarus" },
