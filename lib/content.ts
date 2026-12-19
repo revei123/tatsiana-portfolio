@@ -461,7 +461,7 @@ export const content = {
         },
         {
           title: "Удалённо",
-          text: "Работаю удалённо. Город, в котором вы находитесь, на работу не влияет.",
+          text: "Работаю удалённо с заказчиками из Беларуси и России. Город, в котором вы находитесь, на работу не влияет.",
         },
       ],
     },
@@ -505,7 +505,7 @@ export const content = {
       items: [
         {
           q: "Какие сроки?",
-          a: "Срок называю в смете, когда задача уже понятна. Одностраничный сайт и бот занимают разное время, поэтому до разбора задачи срок не называю.",
+          a: "Срок называю в смете, когда задача уже понятна. Одностраничный сайт и бот занимают разное время, поэтому до разбора задачи срок не называю. Пилот внедрения ИИ на одном процессе занимает 1–2 недели.",
         },
         {
           q: "Как устроена оплата?",
@@ -518,6 +518,14 @@ export const content = {
         {
           q: "Как проходят правки?",
           a: "Правки в рамках согласованного задания входят в работу. Если задача меняется и появляется новый объём, оцениваю его отдельно и согласовываю, прежде чем браться.",
+        },
+        {
+          q: "Сколько стоит внедрение ИИ?",
+          a: "Разбор одного процесса за 15–20 минут бесплатный. Пилот на одном процессе стоит от $350, с интеграцией 1С или CRM — $450–$600. Сопровождение, если оно нужно, от $70 в месяц. Токены API оплачиваются на вашем аккаунте.",
+        },
+        {
+          q: "На чём пишутся Telegram-боты?",
+          a: "Бот пишется на Python или Node.js: свой код или доработка open-source. Сервер, на котором работает бот, оплачивается отдельно. Простой бот с меню и заявкой стоит от $40.",
         },
       ],
     },
@@ -792,7 +800,7 @@ export const content = {
         },
         {
           title: "Remote",
-          text: "I work remotely. The city you are in does not change the work.",
+          text: "I work remotely with clients in Belarus and Russia. The city you are in does not change the work.",
         },
       ],
     },
@@ -836,7 +844,7 @@ export const content = {
       items: [
         {
           q: "How long does it take?",
-          a: "I name the time in the estimate, once the task is clear. A one-page site and a bot take different amounts of time, so I do not promise a deadline before that.",
+          a: "I name the time in the estimate, once the task is clear. A one-page site and a bot take different amounts of time, so I do not promise a deadline before that. An AI pilot on one process takes 1–2 weeks.",
         },
         {
           q: "How does payment work?",
@@ -849,6 +857,14 @@ export const content = {
         {
           q: "How do edits work?",
           a: "Edits inside the agreed brief are part of the work. If the task changes and new scope appears, I price it separately and agree it before doing it.",
+        },
+        {
+          q: "What does an AI rollout cost?",
+          a: "A 15–20 minute review of one process is free. A pilot on one process starts at $350, or $450–$600 if it needs a 1C or CRM integration. Support, if you want it, starts at $70 a month. API tokens are paid on your account.",
+        },
+        {
+          q: "What are the Telegram bots written in?",
+          a: "A bot is written in Python or Node.js: original code or an open-source customization. The server the bot runs on is paid separately. A simple bot with a menu and a request starts at $40.",
         },
       ],
     },
