@@ -28,6 +28,7 @@ export type ServiceId =
   | "multipage"
   | "search-connect"
   | "telegram-bot"
+  | "ai-process"
   | "cms-fill"
   | "audit"
   | "catalog"
@@ -212,6 +213,52 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    id: "ai-process",
+    visible: true,
+    priceKind: "from",
+    source:
+      "Цены и ориентиры в рублях и белорусских рублях названы владелицей в презентации «Внедрение ИИ для бизнеса» (декабрь 2026): разбор бесплатно, пилот от $350 (~32 000 ₽ / 1 150 BYN), с 1С или CRM $450–$600 (~40 000–55 000 ₽), сопровождение от $70/мес (~6 500 ₽ / 230 BYN), токены API $15–50/мес на аккаунте клиента.",
+    price: { ru: "от $350", en: "from $350" },
+    lines: {
+      ru: [
+        { label: "Разбор одного процесса, 15–20 минут", amount: "бесплатно" },
+        { label: "Пилот на одном процессе, 1–2 недели", amount: "от $350 (~32 000 ₽ / 1 150 BYN)" },
+        { label: "Пилот с интеграцией 1С или CRM", amount: "$450–$600 (~40 000–55 000 ₽)" },
+        { label: "Сопровождение, по желанию", amount: "от $70/мес (~6 500 ₽ / 230 BYN)" },
+        { label: "Токены API на вашем аккаунте", amount: "$15–50/мес" },
+      ],
+      en: [
+        { label: "Review of one process, 15–20 minutes", amount: "free" },
+        { label: "Pilot on one process, 1–2 weeks", amount: "from $350 (~32,000 RUB / 1,150 BYN)" },
+        { label: "Pilot with a 1C or CRM integration", amount: "$450–$600 (~40,000–55,000 RUB)" },
+        { label: "Support, if you want it", amount: "from $70/month (~6,500 RUB / 230 BYN)" },
+        { label: "API tokens on your account", amount: "$15–50/month" },
+      ],
+    },
+    ru: {
+      title: "Системное внедрение ИИ для малого и среднего бизнеса",
+      summary:
+        "Один рабочий процесс за 1–2 недели, для бизнеса в Беларуси и России. Данные беру из 1С, CRM, Google Таблиц, API Wildberries и Ozon или Telegram. Письма, КП и ответы уходят только после вашего подтверждения.",
+      includes: [
+        "Один процесс, а не всё сразу",
+        "Связка с вашими данными",
+        "Проверка человеком перед отправкой",
+        "Бесплатный разбор 15–20 минут",
+      ],
+    },
+    en: {
+      title: "Practical AI for a small or medium business",
+      summary:
+        "One working process in 1–2 weeks, for a business in Belarus or Russia. The data comes from 1C, a CRM, Google Sheets, the Wildberries or Ozon API, or Telegram. Letters, proposals, and replies go out only after you confirm them.",
+      includes: [
+        "One process, not everything at once",
+        "Tied to your own data",
+        "A person checks before anything is sent",
+        "A free 15–20 minute review",
+      ],
+    },
+  },
+  {
     id: "audit",
     visible: true,
     priceKind: "from",
@@ -299,8 +346,10 @@ export const content = {
     services: {
       eyebrow: "Услуги",
       title: "Что я могу сделать",
-      lead: "Беру одну страницу, сайт из нескольких страниц, бота, наполнение уже готового сайта и разбор того, что мешает заявкам.",
+      lead: "Беру сайт, бота, наполнение готового сайта и внедрение ИИ в один рабочий процесс.",
       includes: "Что входит",
+      presentation: "Открыть презентацию (PDF)",
+      presentationHref: "/presentations/vnedrenie-ii-dlya-biznesa.pdf",
     },
     prices: {
       eyebrow: "Цены",
@@ -309,6 +358,61 @@ export const content = {
       service: "Услуга",
       price: "Цена",
       fillNote: "Наполнение контентом и правки — по объёму.",
+      aiNote:
+        "Для внедрения ИИ рубли и белорусские рубли — ориентир из презентации. Счёт в долларах. Токены API оплачиваются напрямую на вашем аккаунте.",
+    },
+    aiOffer: {
+      scenariosTitle: "Три типовых сценария",
+      scenarios: [
+        {
+          title: "Селлеры WB и Ozon",
+          text: "Автовыгрузка отчётов, сводка прибыли по артикулам, сверка поставок, уведомления по остаткам и убыткам.",
+        },
+        {
+          title: "Перевозчики и логистика",
+          text: "Контроль ставок и заявок, проверка документов и актов, уведомления в Telegram.",
+        },
+        {
+          title: "Локальный бизнес и услуги",
+          text: "Разбор входящих заявок, черновики КП, контроль остатков, сроков и задач.",
+        },
+      ],
+      safetyTitle: "Что остаётся под вашим контролем",
+      safety: [
+        {
+          title: "Без ваших паролей",
+          text: "Доступ по API-токенам. Где запись не нужна, права только на чтение.",
+        },
+        {
+          title: "Без самовольных отправок",
+          text: "Письмо, КП или ответ клиенту уходит только после вашего подтверждения.",
+        },
+        {
+          title: "Счёт за токены — ваш",
+          text: "API оплачивается напрямую на вашем аккаунте, обычно $15–50 в месяц, без наценки с моей стороны.",
+        },
+        {
+          title: "Персональные данные",
+          text: "Работаю с ними аккуратно. Если нужно, обезличиваю данные или оставляю их в локальном контуре.",
+        },
+      ],
+      questions: [
+        {
+          q: "С чего начать?",
+          a: "Напишите в Telegram слово «Разбор». За 15–20 минут разберём один процесс и посчитаем, окупится ли он.",
+        },
+        {
+          q: "Нужно ли отдавать пароль от кабинета?",
+          a: "Нет. Для чтения хватает API-токена с правом только на чтение. Пароль я не прошу.",
+        },
+        {
+          q: "Кто отправляет письма и КП?",
+          a: "Система готовит черновик. Отправляете вы, после проверки.",
+        },
+      ],
+      cta: "Написать «Разбор» в Telegram",
+      ctaText: "Разбор",
+      ctaNote: "В Telegram откроется сообщение со словом «Разбор». Instagram: @yanovsckaja.",
     },
     works: {
       eyebrow: "Работы",
@@ -474,6 +578,10 @@ export const content = {
           label: "Нужен аудит",
           text: "Здравствуйте! Нужен аудит сайта.",
         },
+        {
+          label: "Разбор процесса с ИИ",
+          text: "Разбор",
+        },
       ],
       need: "Что нужно",
       budget: "Бюджет",
@@ -569,8 +677,10 @@ export const content = {
     services: {
       eyebrow: "Services",
       title: "What I can do",
-      lead: "I take a single page, a multi-page site, a bot, filling a site you already have, and a look at what gets in the way of a request.",
+      lead: "I take a site, a bot, filling a site you already have, and AI for one working process.",
       includes: "Included",
+      presentation: "Open the presentation (PDF)",
+      presentationHref: "/presentations/vnedrenie-ii-dlya-biznesa.pdf",
     },
     prices: {
       eyebrow: "Prices",
@@ -579,6 +689,61 @@ export const content = {
       service: "Service",
       price: "Price",
       fillNote: "Content filling and edits are priced by the amount of work.",
+      aiNote:
+        "For the AI work, the ruble and Belarusian ruble figures are a guide from the presentation. The invoice is in US dollars. API tokens are paid directly on your account.",
+    },
+    aiOffer: {
+      scenariosTitle: "Three typical cases",
+      scenarios: [
+        {
+          title: "Wildberries and Ozon sellers",
+          text: "Automatic report export, profit by SKU, supply reconciliation, and alerts on stock and losses.",
+        },
+        {
+          title: "Carriers and logistics",
+          text: "Rates and requests, a check of documents and acts, and notifications in Telegram.",
+        },
+        {
+          title: "Local business and services",
+          text: "Incoming requests, draft proposals, and a check of stock, deadlines, and tasks.",
+        },
+      ],
+      safetyTitle: "What stays under your control",
+      safety: [
+        {
+          title: "No passwords from you",
+          text: "Access is by API token. Where writing is not needed, the token can only read.",
+        },
+        {
+          title: "Nothing is sent on its own",
+          text: "A letter, a proposal, or a reply to a client goes out only after you confirm it.",
+        },
+        {
+          title: "The token bill is yours",
+          text: "The API is paid directly on your account, usually $15–50 a month, with no markup from me.",
+        },
+        {
+          title: "Personal data",
+          text: "I handle it carefully. If needed, I strip identifying details or keep the data in a local setup.",
+        },
+      ],
+      questions: [
+        {
+          q: "Where do we start?",
+          a: "Write the word «Разбор» on Telegram. In 15–20 minutes we look at one process and whether it pays for itself.",
+        },
+        {
+          q: "Do I need to give you the account password?",
+          a: "No. A read-only API token is enough for reading. I do not ask for the password.",
+        },
+        {
+          q: "Who sends the letters and proposals?",
+          a: "The system prepares a draft. You send it, after you have checked it.",
+        },
+      ],
+      cta: "Write «Разбор» on Telegram",
+      ctaText: "Разбор",
+      ctaNote: "Telegram opens with the word «Разбор» already filled in. Instagram: @yanovsckaja.",
     },
     works: {
       eyebrow: "Work",
@@ -743,6 +908,10 @@ export const content = {
         {
           label: "I need an audit",
           text: "Hello! I need a website audit.",
+        },
+        {
+          label: "Review one AI process",
+          text: "Разбор",
         },
       ],
       need: "What you need",
