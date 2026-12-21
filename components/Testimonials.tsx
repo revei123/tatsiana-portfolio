@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 
 const paints = ["bg-yellow", "bg-sky", "bg-mint", "bg-cream-2"];
@@ -24,6 +25,14 @@ export default function Testimonials() {
               <figcaption className="mt-4 border-t-2 border-ink pt-3">
                 <p className="font-bold">{item.author}</p>
                 <p className="text-sm">{item.role}</p>
+                {item.workSlug ? (
+                  <Link
+                    href={`/cases/${item.workSlug}`}
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-bold underline decoration-ink underline-offset-4"
+                  >
+                    {t.reviews.openCase}
+                  </Link>
+                ) : null}
               </figcaption>
             </figure>
           ))}

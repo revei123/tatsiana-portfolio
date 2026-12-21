@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
-import { LINKS, content } from "@/lib/content";
+import { content } from "@/lib/content";
+import { jsonLd } from "@/lib/jsonld";
 import { SEARCH_VERIFICATION, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -64,36 +65,6 @@ export const metadata: Metadata = {
     description,
     images: ["/og.png"],
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Татьяна Яновская",
-      alternateName: "Tatsiana Yanovskaya",
-      url: SITE_URL,
-      email: LINKS.emailRaw,
-      image: `${SITE_URL}/portrait.webp`,
-      sameAs: [LINKS.telegram, LINKS.github],
-      knowsLanguage: ["ru", "en"],
-    },
-    {
-      "@type": "ProfessionalService",
-      name: "Татьяна Яновская",
-      url: SITE_URL,
-      email: LINKS.emailRaw,
-      image: `${SITE_URL}/og.png`,
-      description,
-      areaServed: [
-        { "@type": "Country", name: "Belarus" },
-        { "@type": "Country", name: "Russia" },
-      ],
-      availableLanguage: ["Russian", "English"],
-      founder: { "@type": "Person", name: "Татьяна Яновская" },
-    },
-  ],
 };
 
 export default function RootLayout({

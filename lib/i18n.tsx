@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -57,11 +58,14 @@ function writeLocale(next: Locale) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribe, readLocale, serverLocale);
+  const pathname = usePathname();
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = content[locale].meta.title;
-  }, [locale]);
+    if (pathname === "/") {
+      document.title = content[locale].meta.title;
+    }
+  }, [locale, pathname]);
 
   const setLocale = useCallback((next: Locale) => {
     writeLocale(next);

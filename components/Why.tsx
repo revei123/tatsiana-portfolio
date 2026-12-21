@@ -25,6 +25,17 @@ export default function Why() {
             </li>
           ))}
         </ol>
+        <div className="mt-10 rounded-[1.4rem] border-[3px] border-ink bg-cream-2 p-5 shadow-[5px_5px_0_#16140f] sm:p-7">
+          <h3 className="display text-2xl sm:text-3xl">{t.qc.title}</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {t.qc.items.map((item) => (
+              <li key={item.title}>
+                <h4 className="font-bold">{item.title}</h4>
+                <p className="mt-1 text-sm leading-relaxed">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Mascot from "@/components/Mascot";
-import { LINKS } from "@/lib/content";
+import { LINKS, telegramHref } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 
 export default function Hero() {
@@ -21,12 +22,20 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.hero.lead}</p>
           <p className="display mt-7 text-4xl sm:text-5xl">{t.hero.price}</p>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{t.hero.priceNote}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               {t.hero.ctaTelegram}
             </a>
-            <a href="#contacts" className="btn btn-secondary">
+            <Link href="/#contacts" className="btn btn-secondary">
               {t.hero.ctaForm}
+            </Link>
+            <a
+              href={telegramHref(t.hero.screenReviewText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              {t.hero.screenReview}
             </a>
           </div>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-rust">{t.hero.asideTitle}</p>

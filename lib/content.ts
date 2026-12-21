@@ -4,7 +4,11 @@ export type { Locale } from "./content-types";
 
 export const LINKS = {
   telegram: "https://t.me/yanovskay_tatsiana",
+  telegramHandle: "@yanovskay_tatsiana",
+  instagram: "https://www.instagram.com/yanovsckaja/",
+  instagramHandle: "@yanovsckaja",
   github: "https://github.com/revei123",
+  githubHandle: "revei123",
   email: "mailto:tatyanapabota@gmail.com",
   emailRaw: "tatyanapabota@gmail.com",
 } as const;
@@ -24,6 +28,7 @@ export type ServiceId =
   | "multipage"
   | "search-connect"
   | "telegram-bot"
+  | "ai-process"
   | "cms-fill"
   | "audit"
   | "catalog"
@@ -34,6 +39,11 @@ export type PriceLine = { label: string; amount: string };
 export type Service = {
   id: ServiceId;
   visible: boolean;
+  /**
+   * Set false to keep the service in the data but out of the price cards.
+   * Filling stays as a line under the price table, so a $1 task does not sit next to development.
+   */
+  inPriceList?: boolean;
   priceKind: "from" | "request";
   /** Where the figure came from. Not shown on the page. */
   source: string;
@@ -147,6 +157,7 @@ export const SERVICES: Service[] = [
         "Ответы на частые вопросы",
         "Сбор заявки",
         "Уведомление вам в Telegram",
+        "Код на Python или Node.js, сервер оплачивается отдельно",
       ],
     },
     en: {
@@ -157,12 +168,14 @@ export const SERVICES: Service[] = [
         "Answers to common questions",
         "Collecting a request",
         "A notification to you in Telegram",
+        "The bot is Python or Node.js. The server is paid separately",
       ],
     },
   },
   {
     id: "cms-fill",
     visible: true,
+    inPriceList: false,
     priceKind: "from",
     source:
       OWNER_USD +
@@ -196,6 +209,52 @@ export const SERVICES: Service[] = [
         "A product card from data you already have",
         "A card with a description and processed photos",
         "A separate page",
+      ],
+    },
+  },
+  {
+    id: "ai-process",
+    visible: true,
+    priceKind: "from",
+    source:
+      "Цены и ориентиры в рублях и белорусских рублях названы владелицей в презентации «Внедрение ИИ для бизнеса» (декабрь 2026): разбор бесплатно, пилот от $350 (~32 000 ₽ / 1 150 BYN), с 1С или CRM $450–$600 (~40 000–55 000 ₽), сопровождение от $70/мес (~6 500 ₽ / 230 BYN), токены API $15–50/мес на аккаунте клиента.",
+    price: { ru: "от $350", en: "from $350" },
+    lines: {
+      ru: [
+        { label: "Разбор одного процесса, 15–20 минут", amount: "бесплатно" },
+        { label: "Пилот на одном процессе, 1–2 недели", amount: "от $350 (~32 000 ₽ / 1 150 BYN)" },
+        { label: "Пилот с интеграцией 1С или CRM", amount: "$450–$600 (~40 000–55 000 ₽)" },
+        { label: "Сопровождение, по желанию", amount: "от $70/мес (~6 500 ₽ / 230 BYN)" },
+        { label: "Токены API на вашем аккаунте", amount: "$15–50/мес" },
+      ],
+      en: [
+        { label: "Review of one process, 15–20 minutes", amount: "free" },
+        { label: "Pilot on one process, 1–2 weeks", amount: "from $350 (~32,000 RUB / 1,150 BYN)" },
+        { label: "Pilot with a 1C or CRM integration", amount: "$450–$600 (~40,000–55,000 RUB)" },
+        { label: "Support, if you want it", amount: "from $70/month (~6,500 RUB / 230 BYN)" },
+        { label: "API tokens on your account", amount: "$15–50/month" },
+      ],
+    },
+    ru: {
+      title: "Системное внедрение ИИ для малого и среднего бизнеса",
+      summary:
+        "Один рабочий процесс за 1–2 недели, для бизнеса в Беларуси и России. Данные беру из 1С, CRM, Google Таблиц, API Wildberries и Ozon или Telegram. Письма, КП и ответы уходят только после вашего подтверждения.",
+      includes: [
+        "Один процесс, а не всё сразу",
+        "Связка с вашими данными",
+        "Проверка человеком перед отправкой",
+        "Бесплатный разбор 15–20 минут",
+      ],
+    },
+    en: {
+      title: "Practical AI for a small or medium business",
+      summary:
+        "One working process in 1–2 weeks, for a business in Belarus or Russia. The data comes from 1C, a CRM, Google Sheets, the Wildberries or Ozon API, or Telegram. Letters, proposals, and replies go out only after you confirm them.",
+      includes: [
+        "One process, not everything at once",
+        "Tied to your own data",
+        "A person checks before anything is sent",
+        "A free 15–20 minute review",
       ],
     },
   },
@@ -247,199 +306,6 @@ export function visibleServices() {
   return SERVICES.filter((service) => service.visible && service.ru.title);
 }
 
-export type Work = {
-  id: string;
-  href: string;
-  image: string;
-  /** Fictional-company demo, labeled on the card. */
-  demo: boolean;
-  /** Real client project. */
-  realClient: boolean;
-  /** Example price for a site of this kind. Not a receipt for that demo. */
-  example?: Record<Locale, string>;
-  ru: {
-    title: string;
-    task: string;
-    solution: string;
-    result: string;
-    link: string;
-    alt: string;
-  };
-  en: {
-    title: string;
-    task: string;
-    solution: string;
-    result: string;
-    link: string;
-    alt: string;
-  };
-};
-
-export const WORKS: Work[] = [
-  {
-    id: "snezhnaya",
-    href: "https://snezhnaya-dubrova.vercel.app/",
-    image: "/works/snezhnaya.webp",
-    demo: true,
-    realClient: false,
-    ru: {
-      title: "Снежная Дуброва",
-      task: "Показать агроусадьбу так, чтобы гость увидел дома, что входит в проживание, и мог написать в мессенджер.",
-      solution:
-        "Одностраничный сайт: дома, баня, цена проживания, вопросы и бронирование в Viber или Telegram.",
-      result:
-        "Демонстрационный сайт вымышленной компании. Его можно открыть и посмотреть целиком.",
-      link: "Открыть сайт",
-      alt: "Скриншот главной страницы сайта Снежная Дуброва",
-    },
-    en: {
-      title: "Snezhnaya Dubrova",
-      task: "Show a country stay so a guest can see the houses, what is included, and write in a messenger.",
-      solution:
-        "A single-page site: houses, the banya, the nightly price, questions, and booking via Viber or Telegram.",
-      result:
-        "A demo site for a fictional company. It is online and can be looked through.",
-      link: "Open the site",
-      alt: "Screenshot of the Snezhnaya Dubrova homepage",
-    },
-  },
-  {
-    id: "bugtrakt",
-    href: "https://bugtrakt.vercel.app/",
-    image: "/works/bugtrakt.webp",
-    demo: true,
-    realClient: false,
-    example: {
-      ru: "Пример цены такого сайта — $115: 8 страниц, 3–4 дня, тексты по данным клиента, мобильная версия, форма заявки.",
-      en: "An example price for a site like this is $115: 8 pages, 3–4 days, copy from the client's materials, a mobile version, and a request form.",
-    },
-    ru: {
-      title: "Бугтракт",
-      task: "Собрать сайт перевозчика: направления, услуги, документы и расчёт ставки в одном месте.",
-      solution:
-        "Отдельные страницы направлений, услуг, автопарка, документов и контактов, плюс форма расчёта перевозки.",
-      result:
-        "Демонстрационный сайт вымышленной компании. На самом сайте написано, что заявка никуда не отправляется.",
-      link: "Открыть сайт",
-      alt: "Скриншот главной страницы сайта Бугтракт",
-    },
-    en: {
-      title: "Bugtrakt",
-      task: "Build a carrier site: routes, services, documents, and a rate request in one place.",
-      solution:
-        "Separate pages for routes, services, the fleet, documents, and contacts, plus a shipping-rate form.",
-      result:
-        "A demo site for a fictional company. The site itself says a request is not sent anywhere.",
-      link: "Open the site",
-      alt: "Screenshot of the Bugtrakt homepage",
-    },
-  },
-  {
-    id: "nemanfrost",
-    href: "https://nemanfrost.vercel.app/",
-    image: "/works/nemanfrost.webp",
-    demo: true,
-    realClient: false,
-    example: {
-      ru: "Пример цены такого сайта — $95.",
-      en: "An example price for a site like this is $95.",
-    },
-    ru: {
-      title: "Неманфрост",
-      task: "Сайт рефрижераторных перевозок: температура, направления и как оставить заявку.",
-      solution:
-        "Страницы услуг, направлений, контроля температуры, автопарка, документов и контактов.",
-      result: "Демонстрационный сайт вымышленной компании. Его можно открыть и полистать.",
-      link: "Открыть сайт",
-      alt: "Скриншот главной страницы сайта Неманфрост",
-    },
-    en: {
-      title: "Nemanfrost",
-      task: "A refrigerated-transport site: temperature, routes, and how to leave a request.",
-      solution:
-        "Pages for services, routes, temperature control, the fleet, documents, and contacts.",
-      result: "A demo site for a fictional company. It is online to look through.",
-      link: "Open the site",
-      alt: "Screenshot of the Nemanfrost homepage",
-    },
-  },
-  {
-    id: "akvaglubina",
-    href: "https://relaxed-granita-67400b.netlify.app/",
-    image: "/works/akvaglubina.webp",
-    demo: false,
-    realClient: false,
-    ru: {
-      title: "АкваГлубина — бурение скважин",
-      task: "Лендинг буровой компании: объяснить услугу и дать человеку рассчитать стоимость и оставить заявку.",
-      solution: "Одна страница с расчётом стоимости, описанием работ и формой заявки.",
-      result:
-        "В отзыве заказчик пишет, что заявок через форму стало больше на 30% в первый месяц.",
-      link: "Открыть сайт",
-      alt: "Скриншот лендинга АкваГлубина",
-    },
-    en: {
-      title: "AkvaGlubina — well drilling",
-      task: "A landing page for a drilling company: explain the service, estimate a price, and take a request.",
-      solution: "One page with a cost calculator, a description of the work, and a request form.",
-      result:
-        "In his review the client writes that form requests grew by 30% in the first month.",
-      link: "Open the site",
-      alt: "Screenshot of the AkvaGlubina landing page",
-    },
-  },
-  {
-    id: "kulerteh",
-    href: "https://mellifluous-halva-80d1da.netlify.app/",
-    image: "/works/kulerteh.webp",
-    demo: false,
-    realClient: false,
-    ru: {
-      title: "КулЭрТэх — ремонт кондиционеров",
-      task: "Сайт компании по ремонту и монтажу кондиционеров: услуги, контакты и заявка.",
-      solution: "Страница с услугами, коротко о компании и формой заявки.",
-      result: "Сайт открыт: услуги, телефон и форма на одной странице.",
-      link: "Открыть сайт",
-      alt: "Скриншот сайта КулЭрТэх групп",
-    },
-    en: {
-      title: "KulerTekh — air-conditioner repair",
-      task: "A site for an air-conditioner repair and installation company: services, contacts, and a request.",
-      solution: "A page with the services, a short note about the company, and a request form.",
-      result: "The site is online: services, a phone number, and a form on one page.",
-      link: "Open the site",
-      alt: "Screenshot of the KulerTekh site",
-    },
-  },
-  {
-    id: "maxscript",
-    href: "https://github.com/revei123/3dsmax-camera-animator",
-    image: "/works/maxscript.webp",
-    demo: false,
-    realClient: true,
-    ru: {
-      title: "Скрипт камеры для 3ds Max",
-      task: "Убрать ручную сборку облёта камер и подготовку сцены к рендеру.",
-      solution:
-        "Скрипт на MaxScript: анимированная камера по камерам сцены и настройка рендера, в том числе V-Ray.",
-      result:
-        "Скрипт передан клиенту. В отзыве заказчик пишет, что сцены к рендеру готовятся скриптом. Отзыв есть на Workzilla.",
-      link: "Открыть скрипт",
-      alt: "Скриншот страницы скрипта 3ds Max Camera Animator",
-    },
-    en: {
-      title: "Camera script for 3ds Max",
-      task: "Remove the manual work of building a camera fly-through and preparing a scene for render.",
-      solution:
-        "A MaxScript: an animated camera through the scene cameras, and render setup, including V-Ray.",
-      result:
-        "The script was delivered to the client. In the review the client writes that scenes are prepared for render by the script. The review is on Workzilla.",
-      link: "Open the script",
-      alt: "Screenshot of the 3ds Max Camera Animator page",
-    },
-  },
-];
-
 export const content = {
   ru: {
     meta: {
@@ -468,6 +334,8 @@ export const content = {
         "Это цена сайта-визитки или лендинга. Цены в долларах. Курс НБРБ на 17.11.2026:\u00a01\u00a0USD\u00a0=\u00a02,9977\u00a0BYN.",
       ctaTelegram: "Обсудить проект",
       ctaForm: "Оставить заявку",
+      screenReview: "Бесплатный разбор первого экрана",
+      screenReviewText: "Здравствуйте! Хочу бесплатный разбор первого экрана.",
       asideTitle: "С чего начать",
       aside: [
         "Напишите в переписке, что нужно.",
@@ -478,8 +346,10 @@ export const content = {
     services: {
       eyebrow: "Услуги",
       title: "Что я могу сделать",
-      lead: "Беру одну страницу, сайт из нескольких страниц, бота, наполнение уже готового сайта и разбор того, что мешает заявкам.",
+      lead: "Беру сайт, бота, наполнение готового сайта и внедрение ИИ в один рабочий процесс.",
       includes: "Что входит",
+      presentation: "Открыть презентацию (PDF)",
+      presentationHref: "/presentations/vnedrenie-ii-dlya-biznesa.pdf",
     },
     prices: {
       eyebrow: "Цены",
@@ -487,16 +357,87 @@ export const content = {
       lead: "Сумму фиксирую в смете до начала работы. Цены в долларах. Курс НБРБ на 17.11.2026:\u00a01\u00a0USD\u00a0=\u00a02,9977\u00a0BYN.",
       service: "Услуга",
       price: "Цена",
+      fillNote: "Наполнение контентом и правки — по объёму.",
+      aiNote:
+        "Для внедрения ИИ рубли и белорусские рубли — ориентир из презентации. Счёт в долларах. Токены API оплачиваются напрямую на вашем аккаунте.",
+    },
+    aiOffer: {
+      scenariosTitle: "Три типовых сценария",
+      scenarios: [
+        {
+          title: "Селлеры WB и Ozon",
+          text: "Автовыгрузка отчётов, сводка прибыли по артикулам, сверка поставок, уведомления по остаткам и убыткам.",
+        },
+        {
+          title: "Перевозчики и логистика",
+          text: "Контроль ставок и заявок, проверка документов и актов, уведомления в Telegram.",
+        },
+        {
+          title: "Локальный бизнес и услуги",
+          text: "Разбор входящих заявок, черновики КП, контроль остатков, сроков и задач.",
+        },
+      ],
+      safetyTitle: "Что остаётся под вашим контролем",
+      safety: [
+        {
+          title: "Без ваших паролей",
+          text: "Доступ по API-токенам. Где запись не нужна, права только на чтение.",
+        },
+        {
+          title: "Без самовольных отправок",
+          text: "Письмо, КП или ответ клиенту уходит только после вашего подтверждения.",
+        },
+        {
+          title: "Счёт за токены — ваш",
+          text: "API оплачивается напрямую на вашем аккаунте, обычно $15–50 в месяц, без наценки с моей стороны.",
+        },
+        {
+          title: "Персональные данные",
+          text: "Работаю с ними аккуратно. Если нужно, обезличиваю данные или оставляю их в локальном контуре.",
+        },
+      ],
+      questions: [
+        {
+          q: "С чего начать?",
+          a: "Напишите в Telegram слово «Разбор». За 15–20 минут разберём один процесс и посчитаем, окупится ли он.",
+        },
+        {
+          q: "Нужно ли отдавать пароль от кабинета?",
+          a: "Нет. Для чтения хватает API-токена с правом только на чтение. Пароль я не прошу.",
+        },
+        {
+          q: "Кто отправляет письма и КП?",
+          a: "Система готовит черновик. Отправляете вы, после проверки.",
+        },
+      ],
+      cta: "Написать «Разбор» в Telegram",
+      ctaText: "Разбор",
+      ctaNote: "В Telegram откроется сообщение со словом «Разбор». Instagram: @yanovsckaja.",
     },
     works: {
       eyebrow: "Работы",
-      title: "Сайты и один скрипт",
-      lead: "Три демо — вымышленные компании, их можно открыть. Дальше живые страницы и реальный заказ на скрипт.",
-      demo: "Демо-проект для вымышленной компании",
-      real: "Реальный заказ",
+      title: "Работы",
+      lead: "Сначала клиентские проекты и собственный продукт. Дальше демо-решения, которые можно открыть, и автоматизация.",
+      filtersLabel: "Категории работ",
+      filters: {
+        all: "Все",
+        client: "Клиентские",
+        demo: "Демо-решения",
+        automation: "Боты и автоматизация",
+      },
+      badges: {
+        client: "Клиентский проект",
+        own: "Собственный проект",
+        demo: "Демо-решение",
+        automation: "Бот / Автоматизация",
+      },
       task: "Задача",
       solution: "Решение",
       result: "Результат",
+      check: "Что проверить",
+      openSite: "Открыть сайт",
+      openCase: "Кейс",
+      shown: "Показано работ: {count}",
     },
     why: {
       eyebrow: "Почему со мной",
@@ -520,7 +461,28 @@ export const content = {
         },
         {
           title: "Удалённо",
-          text: "Работаю удалённо. Город, в котором вы находитесь, на работу не влияет.",
+          text: "Работаю удалённо с заказчиками из Беларуси и России. Город, в котором вы находитесь, на работу не влияет.",
+        },
+      ],
+    },
+    qc: {
+      title: "Как я проверяю работу перед сдачей",
+      items: [
+        {
+          title: "Телефон от 360px",
+          text: "Смотрю вёрстку с ширины 360px: текст на месте, кнопки нажимаются, блоки не наезжают друг на друга.",
+        },
+        {
+          title: "Форма",
+          text: "Проверяю, что тестовая заявка доходит туда, куда договорились: в Telegram или на почту.",
+        },
+        {
+          title: "Загрузка",
+          text: "Открываю страницу на телефоне и ужимаю тяжёлые картинки, если она долго грузится.",
+        },
+        {
+          title: "Поиск",
+          text: "На месте карта сайта, robots.txt, заголовок и описание. Google Search Console и Яндекс.Вебмастер подключаю на ваших аккаунтах, когда это входит в задачу.",
         },
       ],
     },
@@ -543,7 +505,7 @@ export const content = {
       items: [
         {
           q: "Какие сроки?",
-          a: "Срок называю в смете, когда задача уже понятна. Одностраничный сайт и бот занимают разное время, поэтому до разбора задачи срок не называю.",
+          a: "Срок называю в смете, когда задача уже понятна. Одностраничный сайт и бот занимают разное время, поэтому до разбора задачи срок не называю. Пилот внедрения ИИ на одном процессе занимает 1–2 недели.",
         },
         {
           q: "Как устроена оплата?",
@@ -557,31 +519,44 @@ export const content = {
           q: "Как проходят правки?",
           a: "Правки в рамках согласованного задания входят в работу. Если задача меняется и появляется новый объём, оцениваю его отдельно и согласовываю, прежде чем браться.",
         },
+        {
+          q: "Сколько стоит внедрение ИИ?",
+          a: "Разбор одного процесса за 15–20 минут бесплатный. Пилот на одном процессе стоит от $350, с интеграцией 1С или CRM — $450–$600. Сопровождение, если оно нужно, от $70 в месяц. Токены API оплачиваются на вашем аккаунте.",
+        },
+        {
+          q: "На чём пишутся Telegram-боты?",
+          a: "Бот пишется на Python или Node.js: свой код или доработка open-source. Сервер, на котором работает бот, оплачивается отдельно. Простой бот с меню и заявкой стоит от $40.",
+        },
       ],
     },
     reviews: {
       eyebrow: "Отзывы",
       title: "Что писали заказчики",
+      openCase: "Смотреть работу",
       items: [
         {
           text: "Татьяна разработала для нас сайт под ключ. Количество заявок через форму выросло на 30% уже в первый месяц. Работает четко, без лишней суеты, все объясняет.",
           author: "Алексей М.",
           role: "Владелец компании по бурению скважин",
+          workSlug: "akvaglubina",
         },
         {
           text: "Заказывали Telegram-бота для первичного скрининга кандидатов. Интеграция с LangChain работает отлично, бот понимает суть резюме. Сэкономили десятки часов времени рекрутеров.",
           author: "Дмитрий К.",
           role: "Руководитель отдела кадров",
+          workSlug: "",
         },
         {
           text: "Нужна была автоматизация рутинных задач в 3ds Max. Татьяна написала скрипты, которые теперь сами подготавливают сцены к рендеру. Профессиональный подход, код чистый.",
           author: "Елена В.",
           role: "Арт-директор 3D-визуализации",
+          workSlug: "3dsmax-camera-animator",
         },
         {
           text: "Нужен был каталог оборудования с категориями, фильтрами и понятными карточками позиций. Татьяна собрала всё под ключ: удобно менеджерам и клиентам, заявки стали приходить быстрее. Без лишней воды, в срок.",
           author: "Игорь С.",
           role: "Руководитель отдела продаж",
+          workSlug: "",
         },
       ],
     },
@@ -590,9 +565,15 @@ export const content = {
       title: "Давайте обсудим",
       lead: "Отвечаю в переписке, обычно в течение 30 минут.",
       telegram: "Telegram",
+      instagram: "Instagram",
+      github: "GitHub",
       email: "Почта",
       quick: "Короткий запрос",
       quickItems: [
+        {
+          label: "Бесплатный разбор первого экрана",
+          text: "Здравствуйте! Хочу бесплатный разбор первого экрана.",
+        },
         {
           label: "Нужен лендинг",
           text: "Здравствуйте! Нужен лендинг или сайт-визитка для малого бизнеса.",
@@ -604,6 +585,10 @@ export const content = {
         {
           label: "Нужен аудит",
           text: "Здравствуйте! Нужен аудит сайта.",
+        },
+        {
+          label: "Разбор процесса с ИИ",
+          text: "Разбор",
         },
       ],
       need: "Что нужно",
@@ -628,6 +613,14 @@ export const content = {
       text: "Ссылка могла устареть. Вернитесь на главную или напишите в Telegram.",
       home: "На главную",
       write: "Обсудить проект",
+    },
+    caseStudy: {
+      back: "Все работы",
+      built: "Что сделано",
+      stack: "Как собрано",
+      ctaTitle: "Нужно похожее решение",
+      ctaText: "Напишите задачу в Telegram. Смету и срок пришлю до старта.",
+      ctaButton: "Обсудить в Telegram",
     },
     blog: {
       title: "Блог",
@@ -680,6 +673,8 @@ export const content = {
         "a business-card site or a landing page. Prices are in US dollars. NBRB rate on 17 November 2026:\u00a01\u00a0USD\u00a0=\u00a02.9977\u00a0BYN.",
       ctaTelegram: "Discuss a project",
       ctaForm: "Leave a request",
+      screenReview: "Free review of the first screen",
+      screenReviewText: "Hello! I would like a free review of the first screen.",
       asideTitle: "Where to start",
       aside: [
         "Write what you need.",
@@ -690,8 +685,10 @@ export const content = {
     services: {
       eyebrow: "Services",
       title: "What I can do",
-      lead: "I take a single page, a multi-page site, a bot, filling a site you already have, and a look at what gets in the way of a request.",
+      lead: "I take a site, a bot, filling a site you already have, and AI for one working process.",
       includes: "Included",
+      presentation: "Open the presentation (PDF)",
+      presentationHref: "/presentations/vnedrenie-ii-dlya-biznesa.pdf",
     },
     prices: {
       eyebrow: "Prices",
@@ -699,16 +696,87 @@ export const content = {
       lead: "The sum is fixed in the estimate before work starts. Prices are in US dollars. NBRB rate on 17 November 2026:\u00a01\u00a0USD\u00a0=\u00a02.9977\u00a0BYN.",
       service: "Service",
       price: "Price",
+      fillNote: "Content filling and edits are priced by the amount of work.",
+      aiNote:
+        "For the AI work, the ruble and Belarusian ruble figures are a guide from the presentation. The invoice is in US dollars. API tokens are paid directly on your account.",
+    },
+    aiOffer: {
+      scenariosTitle: "Three typical cases",
+      scenarios: [
+        {
+          title: "Wildberries and Ozon sellers",
+          text: "Automatic report export, profit by SKU, supply reconciliation, and alerts on stock and losses.",
+        },
+        {
+          title: "Carriers and logistics",
+          text: "Rates and requests, a check of documents and acts, and notifications in Telegram.",
+        },
+        {
+          title: "Local business and services",
+          text: "Incoming requests, draft proposals, and a check of stock, deadlines, and tasks.",
+        },
+      ],
+      safetyTitle: "What stays under your control",
+      safety: [
+        {
+          title: "No passwords from you",
+          text: "Access is by API token. Where writing is not needed, the token can only read.",
+        },
+        {
+          title: "Nothing is sent on its own",
+          text: "A letter, a proposal, or a reply to a client goes out only after you confirm it.",
+        },
+        {
+          title: "The token bill is yours",
+          text: "The API is paid directly on your account, usually $15–50 a month, with no markup from me.",
+        },
+        {
+          title: "Personal data",
+          text: "I handle it carefully. If needed, I strip identifying details or keep the data in a local setup.",
+        },
+      ],
+      questions: [
+        {
+          q: "Where do we start?",
+          a: "Write the word «Разбор» on Telegram. In 15–20 minutes we look at one process and whether it pays for itself.",
+        },
+        {
+          q: "Do I need to give you the account password?",
+          a: "No. A read-only API token is enough for reading. I do not ask for the password.",
+        },
+        {
+          q: "Who sends the letters and proposals?",
+          a: "The system prepares a draft. You send it, after you have checked it.",
+        },
+      ],
+      cta: "Write «Разбор» on Telegram",
+      ctaText: "Разбор",
+      ctaNote: "Telegram opens with the word «Разбор» already filled in. Instagram: @yanovsckaja.",
     },
     works: {
       eyebrow: "Work",
-      title: "Sites and one script",
-      lead: "Three demos are fictional companies you can open. Then live pages, and a real script commission.",
-      demo: "Demo for a fictional company",
-      real: "Real commission",
+      title: "Work",
+      lead: "Client projects and my own product come first. Then demo solutions you can open, and automation.",
+      filtersLabel: "Work categories",
+      filters: {
+        all: "All",
+        client: "Client work",
+        demo: "Demo solutions",
+        automation: "Bots and automation",
+      },
+      badges: {
+        client: "Client project",
+        own: "Own project",
+        demo: "Demo solution",
+        automation: "Bot / automation",
+      },
       task: "Task",
       solution: "Solution",
       result: "Result",
+      check: "What to try",
+      openSite: "Open the site",
+      openCase: "Case",
+      shown: "Showing {count} projects",
     },
     why: {
       eyebrow: "Why work with me",
@@ -732,7 +800,28 @@ export const content = {
         },
         {
           title: "Remote",
-          text: "I work remotely. The city you are in does not change the work.",
+          text: "I work remotely with clients in Belarus and Russia. The city you are in does not change the work.",
+        },
+      ],
+    },
+    qc: {
+      title: "What I check before handoff",
+      items: [
+        {
+          title: "A phone from 360px",
+          text: "I look at the layout from 360px wide: the text stays in place, the buttons can be tapped, and blocks do not cover each other.",
+        },
+        {
+          title: "The form",
+          text: "I check that a test request arrives where we agreed: in Telegram or by email.",
+        },
+        {
+          title: "Loading",
+          text: "I open the page on a phone and compress heavy images if it takes too long to load.",
+        },
+        {
+          title: "Search",
+          text: "The sitemap, robots.txt, title, and description are in place. I connect Google Search Console and Yandex Webmaster on your accounts when that is part of the task.",
         },
       ],
     },
@@ -755,7 +844,7 @@ export const content = {
       items: [
         {
           q: "How long does it take?",
-          a: "I name the time in the estimate, once the task is clear. A one-page site and a bot take different amounts of time, so I do not promise a deadline before that.",
+          a: "I name the time in the estimate, once the task is clear. A one-page site and a bot take different amounts of time, so I do not promise a deadline before that. An AI pilot on one process takes 1–2 weeks.",
         },
         {
           q: "How does payment work?",
@@ -769,31 +858,44 @@ export const content = {
           q: "How do edits work?",
           a: "Edits inside the agreed brief are part of the work. If the task changes and new scope appears, I price it separately and agree it before doing it.",
         },
+        {
+          q: "What does an AI rollout cost?",
+          a: "A 15–20 minute review of one process is free. A pilot on one process starts at $350, or $450–$600 if it needs a 1C or CRM integration. Support, if you want it, starts at $70 a month. API tokens are paid on your account.",
+        },
+        {
+          q: "What are the Telegram bots written in?",
+          a: "A bot is written in Python or Node.js: original code or an open-source customization. The server the bot runs on is paid separately. A simple bot with a menu and a request starts at $40.",
+        },
       ],
     },
     reviews: {
       eyebrow: "Reviews",
       title: "What clients wrote",
+      openCase: "See the work",
       items: [
         {
           text: "Tatsiana built a turnkey website for us. Form inquiries grew by 30% in the first month. She works clearly, without extra fuss, and explains everything.",
           author: "Alexey M.",
           role: "Owner, well drilling company",
+          workSlug: "akvaglubina",
         },
         {
           text: "We ordered a Telegram bot for candidate screening. LangChain integration works great — the bot understands resumes. Saved our recruiters dozens of hours.",
           author: "Dmitry K.",
           role: "Head of HR",
+          workSlug: "",
         },
         {
           text: "We needed automation for routine 3ds Max tasks. Tatsiana wrote scripts that now prepare scenes for render by themselves. Clean code, professional approach.",
           author: "Elena V.",
           role: "Art director, 3D visualization",
+          workSlug: "3dsmax-camera-animator",
         },
         {
           text: "We needed an equipment catalog with categories, filters, and clear product cards. Tatsiana delivered end to end — easy for both sales and clients, inquiries started coming in faster. On time, no fluff.",
           author: "Igor S.",
           role: "Head of Sales",
+          workSlug: "",
         },
       ],
     },
@@ -802,9 +904,15 @@ export const content = {
       title: "Let's discuss it",
       lead: "I reply in writing, usually within 30 minutes.",
       telegram: "Telegram",
+      instagram: "Instagram",
+      github: "GitHub",
       email: "Email",
       quick: "A short request",
       quickItems: [
+        {
+          label: "Free review of the first screen",
+          text: "Hello! I would like a free review of the first screen.",
+        },
         {
           label: "I need a landing page",
           text: "Hello! I need a landing page or a business-card site for a small business.",
@@ -816,6 +924,10 @@ export const content = {
         {
           label: "I need an audit",
           text: "Hello! I need a website audit.",
+        },
+        {
+          label: "Review one AI process",
+          text: "Разбор",
         },
       ],
       need: "What you need",
@@ -841,6 +953,14 @@ export const content = {
       text: "The link may be out of date. Go back to the homepage or write on Telegram.",
       home: "Back home",
       write: "Discuss a project",
+    },
+    caseStudy: {
+      back: "All work",
+      built: "What was built",
+      stack: "How it is put together",
+      ctaTitle: "Need something like this",
+      ctaText: "Write the task on Telegram. I send the estimate and the time before any work starts.",
+      ctaButton: "Discuss it on Telegram",
     },
     blog: {
       title: "Blog",
